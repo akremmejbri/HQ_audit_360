@@ -1,0 +1,123 @@
+<div class="layout-container">
+  <app-header></app-header>
+  
+  <div class="content-wrapper">
+    <app-sidebar></app-sidebar>
+    
+    <main class="main-content">
+      <div class="page-header">
+        <h1>🏢 Établissements</h1>
+        <button class="btn btn-primary" (click)="createNew()">
+          ➕ Nouvel Établissement
+        </button>
+      </div>
+
+      <div class="search-bar">
+        <input
+          type="text"
+          placeholder="Rechercher par nom, ville ou email..."
+          [(ngModel)]="searchQuery"
+          (input)="onSearch()"
+          class="search-input"
+        />
+      </div>
+
+      <div *ngIf="error" class="alert alert-error">
+        {{ error }}
+      </div>
+
+      <div *ngIf="loading" class="loading">
+        Chargement des établissements...
+      </div>
+
+      <div *ngIf="!loading && filteredEstablishments.length === 0" class="empty-state">
+        <p>Aucun établissement trouvé</p>
+      </div>
+
+      <div *ngIf="!loading && paginatedEstablishments.length > 0" class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Nom</th>
+              <th>Type</th>
+              <th>Ville</th>
+              <th>Email</th>
+              <th>Téléphone</th>
+              <th>Dernier Audit</th>
+              <th>Score</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let establishment of paginatedEstablishments">
+              <td class="establishment-name">{{ establishment.name }}</td>
+              <td>
+                <span class="badge badge-type">{{ establishment.type }}</span>
+              </td>
+              <td>{{ establishment.city || establishment.address?.city || '-' }}</td>
+              <td>{{ establishment.email || '-' }}</td>
+              <td>{{ establishment.phone || '-' }}</td>
+              <td>
+                {{ establishment.lastDiagnosticDate ? (establishment.lastDiagnosticDate | date: 'dd/MM/yyyy') : '-' }}
+              </td>
+              <td>
+                <span 
+                  *ngIf="establishment.lastDiagnosticScore"
+                  [class]="'score-badge score-' + 
+                    (establishment.lastDiagnosticScore >= 85 ? 'good' : 
+                     establishment.lastDiagnosticScore >= 70 ? 'warning' : 'critical')"
+                >
+                  {{ establishment.lastDiagnosticScore | number: '1.0-0' }}/100
+                </span>
+                <span *ngIf="!establishment.lastDiagnosticScore" class="text-muted">-</span>
+              </td>
+              <td class="actions">
+                <button
+                  class="btn btn-sm btn-secondary"
+                  (click)="viewEstablishment(establishment.id)"
+                  title="Voir détails"
+                >
+                  👁️ Voir
+                </button>
+                <button
+                  class="btn btn-sm btn-info"
+                  (click)="editEstablishment(establishment.id)"
+                  title="Modifier"
+                >
+                  ✏️ Éditer
+                </button>
+                <button
+                  class="btn btn-sm btn-danger"
+                  (click)="deleteEstablishment(establishment.id)"
+                  title="Supprimer"
+                >
+                  🗑️ Supprimer
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="pagination" *ngIf="totalPages > 1">
+          <button
+            class="btn btn-sm"
+            (click)="previousPage()"
+            [disabled]="currentPage === 1"
+          >
+            ← Précédent
+          </button>
+          <span class="pagination-info">
+            Page {{ currentPage }} / {{ totalPages }}
+          </span>
+          <button
+            class="btn btn-sm"
+            (click)="nextPage()"
+            [disabled]="currentPage === totalPages"
+          >
+            Suivant →
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>

@@ -1,0 +1,38 @@
+.diagnostic-container {
+  padding: 1rem;
+
+  .header-card {
+    margin-bottom: 1.5rem;
+
+    mat-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+    }
+
+    mat-card-title {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 500;
+    }
+  }
+
+  .table-card {
+    overflow: auto;
+
+    .full-width-table {
+      width: 100%;
+    }
+  }
+
+  .status-draft { color: #9ccc65; }
+  .status-inprogress { color: #42a5f5; }
+  .status-submitted { color: #ffa726; }
+  .status-approved { color: #4caf50; }
+  .status-rejected { color: #f44336; }
+
+  button[mat-icon-button] {
+    margin: 0 4px;
+  }
+}

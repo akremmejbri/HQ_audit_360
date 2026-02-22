@@ -1,0 +1,127 @@
+<div class="layout-container">
+  <app-header></app-header>
+  
+  <div class="content-wrapper">
+    <app-sidebar></app-sidebar>
+    
+    <main class="main-content">
+      <div class="page-header">
+        <h1>📋 Diagnostics</h1>
+        <button class="btn btn-primary" (click)="createNew()">
+          ➕ Nouveau Diagnostic
+        </button>
+      </div>
+
+      <div class="search-bar">
+        <input
+          type="text"
+          placeholder="Rechercher par établissement, auditeur ou statut..."
+          [(ngModel)]="searchQuery"
+          (input)="onSearch()"
+          class="search-input"
+        />
+      </div>
+
+      <div *ngIf="error" class="alert alert-error">
+        {{ error }}
+      </div>
+
+      <div *ngIf="loading" class="loading">
+        Chargement des diagnostics...
+      </div>
+
+      <div *ngIf="!loading && filteredDiagnostics.length === 0" class="empty-state">
+        <p>Aucun diagnostic trouvé</p>
+        <p class="subtitle">Commencez par sélectionner un établissement pour créer un diagnostic</p>
+      </div>
+
+      <div *ngIf="!loading && paginatedDiagnostics.length > 0" class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Établissement</th>
+              <th>Date d'audit</th>
+              <th>Auditeur</th>
+              <th>Score</th>
+              <th>Statut</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let diagnostic of paginatedDiagnostics">
+              <td class="diagnostic-name">{{ diagnostic.establishmentName }}</td>
+              <td>{{ diagnostic.auditDate | date: 'dd/MM/yyyy' }}</td>
+              <td>{{ diagnostic.auditorName || '-' }}</td>
+              <td>
+                <span 
+                  *ngIf="diagnostic.score"
+                  class="score-badge"
+                  [style.backgroundColor]="getScoreColor(diagnostic.score) + '22'"
+                  [style.color]="getScoreColor(diagnostic.score)"
+                >
+                  {{ diagnostic.score | number: '1.0-0' }}/100
+                </span>
+                <span *ngIf="!diagnostic.score" class="text-muted">-</span>
+              </td>
+              <td>
+                <span 
+                  class="status-badge"
+                  [class.draft]="diagnostic.status === 'Draft'"
+                  [class.submitted]="diagnostic.status === 'Submitted'"
+                  [class.approved]="diagnostic.status === 'Approved'"
+                  [class.rejected]="diagnostic.status === 'Rejected'"
+                >
+                  {{ diagnostic.status }}
+                </span>
+              </td>
+              <td class="actions">
+                <button
+                  class="btn btn-sm btn-secondary"
+                  (click)="viewDiagnostic(diagnostic.id)"
+                  title="Voir détails"
+                >
+                  👁️ Voir
+                </button>
+                <button
+                  *ngIf="diagnostic.status === 'Draft'"
+                  class="btn btn-sm btn-info"
+                  (click)="editDiagnostic(diagnostic.id)"
+                  title="Modifier"
+                >
+                  ✏️ Éditer
+                </button>
+                <button
+                  class="btn btn-sm btn-danger"
+                  (click)="deleteDiagnostic(diagnostic.id)"
+                  title="Supprimer"
+                >
+                  🗑️ Supprimer
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="pagination" *ngIf="totalPages > 1">
+          <button
+            class="btn btn-sm"
+            (click)="previousPage()"
+            [disabled]="currentPage === 1"
+          >
+            ← Précédent
+          </button>
+          <span class="pagination-info">
+            Page {{ currentPage }} / {{ totalPages }}
+          </span>
+          <button
+            class="btn btn-sm"
+            (click)="nextPage()"
+            [disabled]="currentPage === totalPages"
+          >
+            Suivant →
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>

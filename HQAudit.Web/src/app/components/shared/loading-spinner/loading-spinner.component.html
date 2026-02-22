@@ -1,0 +1,7 @@
+<div [ngClass]="{ 'full-screen-loader': fullScreen, 'inline-loader': !fullScreen }">
+  <mat-spinner
+    [diameter]="diameter"
+    [strokeWidth]="strokeWidth">
+  </mat-spinner>
+  <p *ngIf="message" class="loader-message">{{ message }}</p>
+</div>

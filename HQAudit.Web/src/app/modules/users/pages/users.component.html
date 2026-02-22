@@ -1,0 +1,34 @@
+<div class="users-layout">
+  <app-header></app-header>
+  <div class="users-container">
+    <app-sidebar></app-sidebar>
+    <main class="users-content">
+      <div class="page-header">
+        <h1>Gestion des Utilisateurs</h1>
+        <button class="btn-new">➕ Nouvel Utilisateur</button>
+      </div>
+      <div class="users-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Nom</th>
+              <th>Email</th>
+              <th>Rôle</th>
+              <th>Statut</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let user of users">
+              <td>{{ user.name }}</td>
+              <td>{{ user.email }}</td>
+              <td><span class="role-badge">{{ user.role }}</span></td>
+              <td><span class="status-badge" [class]="getStatusClass(user.status)">{{ user.status }}</span></td>
+              <td><button class="btn-edit">✏️ Éditer</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</div>

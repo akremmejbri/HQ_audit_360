@@ -1,0 +1,11 @@
+C:\Users\akrem\HQ_audit\HQAudit.Shared\bin\Debug\net9.0\HQAudit.Shared.deps.json
+C:\Users\akrem\HQ_audit\HQAudit.Shared\bin\Debug\net9.0\HQAudit.Shared.dll
+C:\Users\akrem\HQ_audit\HQAudit.Shared\bin\Debug\net9.0\HQAudit.Shared.pdb
+C:\Users\akrem\HQ_audit\HQAudit.Shared\obj\Debug\net9.0\HQAudit.Shared.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\akrem\HQ_audit\HQAudit.Shared\obj\Debug\net9.0\HQAudit.Shared.AssemblyInfoInputs.cache
+C:\Users\akrem\HQ_audit\HQAudit.Shared\obj\Debug\net9.0\HQAudit.Shared.AssemblyInfo.cs
+C:\Users\akrem\HQ_audit\HQAudit.Shared\obj\Debug\net9.0\HQAudit.Shared.csproj.CoreCompileInputs.cache
+C:\Users\akrem\HQ_audit\HQAudit.Shared\obj\Debug\net9.0\HQAudit.Shared.dll
+C:\Users\akrem\HQ_audit\HQAudit.Shared\obj\Debug\net9.0\refint\HQAudit.Shared.dll
+C:\Users\akrem\HQ_audit\HQAudit.Shared\obj\Debug\net9.0\HQAudit.Shared.pdb
+C:\Users\akrem\HQ_audit\HQAudit.Shared\obj\Debug\net9.0\ref\HQAudit.Shared.dll

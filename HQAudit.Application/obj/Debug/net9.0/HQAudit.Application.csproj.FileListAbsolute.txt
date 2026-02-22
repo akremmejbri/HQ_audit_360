@@ -1,0 +1,17 @@
+C:\Users\akrem\HQ_audit\HQAudit.Application\bin\Debug\net9.0\HQAudit.Application.deps.json
+C:\Users\akrem\HQ_audit\HQAudit.Application\bin\Debug\net9.0\HQAudit.Application.dll
+C:\Users\akrem\HQ_audit\HQAudit.Application\bin\Debug\net9.0\HQAudit.Application.pdb
+C:\Users\akrem\HQ_audit\HQAudit.Application\bin\Debug\net9.0\HQAudit.Domain.dll
+C:\Users\akrem\HQ_audit\HQAudit.Application\bin\Debug\net9.0\HQAudit.Shared.dll
+C:\Users\akrem\HQ_audit\HQAudit.Application\bin\Debug\net9.0\HQAudit.Domain.pdb
+C:\Users\akrem\HQ_audit\HQAudit.Application\bin\Debug\net9.0\HQAudit.Shared.pdb
+C:\Users\akrem\HQ_audit\HQAudit.Application\obj\Debug\net9.0\HQAudit.Application.csproj.AssemblyReference.cache
+C:\Users\akrem\HQ_audit\HQAudit.Application\obj\Debug\net9.0\HQAudit.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\akrem\HQ_audit\HQAudit.Application\obj\Debug\net9.0\HQAudit.Application.AssemblyInfoInputs.cache
+C:\Users\akrem\HQ_audit\HQAudit.Application\obj\Debug\net9.0\HQAudit.Application.AssemblyInfo.cs
+C:\Users\akrem\HQ_audit\HQAudit.Application\obj\Debug\net9.0\HQAudit.Application.csproj.CoreCompileInputs.cache
+C:\Users\akrem\HQ_audit\HQAudit.Application\obj\Debug\net9.0\HQAudit..99A7724B.Up2Date
+C:\Users\akrem\HQ_audit\HQAudit.Application\obj\Debug\net9.0\HQAudit.Application.dll
+C:\Users\akrem\HQ_audit\HQAudit.Application\obj\Debug\net9.0\refint\HQAudit.Application.dll
+C:\Users\akrem\HQ_audit\HQAudit.Application\obj\Debug\net9.0\HQAudit.Application.pdb
+C:\Users\akrem\HQ_audit\HQAudit.Application\obj\Debug\net9.0\ref\HQAudit.Application.dll

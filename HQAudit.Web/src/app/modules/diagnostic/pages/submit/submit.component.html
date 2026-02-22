@@ -1,0 +1,30 @@
+<div class="submit-container">
+  <app-loading-spinner *ngIf="isLoading" [fullScreen]="false"></app-loading-spinner>
+
+  <mat-card *ngIf="!isLoading && diagnostic">
+    <mat-card-header>
+      <mat-card-title>Submit Diagnostic</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="confirmation-message">
+        <mat-icon class="warning-icon">warning</mat-icon>
+        <h3>Confirm Submission</h3>
+        <p>You are about to submit this diagnostic. Once submitted, it cannot be edited.</p>
+        <p><strong>Total Score:</strong> {{ diagnostic.totalScore }}</p>
+        <p><strong>Items:</strong> {{ diagnostic.items.length }} items</p>
+      </div>
+
+      <div class="form-actions">
+        <button mat-raised-button color="warn" (click)="submitDiagnostic()" [disabled]="isSubmitting">
+          <mat-icon>send</mat-icon>
+          {{ isSubmitting ? 'Submitting...' : 'Submit' }}
+        </button>
+        <button mat-button (click)="cancel()">
+          <mat-icon>cancel</mat-icon>
+          Cancel
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

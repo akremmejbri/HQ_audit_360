@@ -1,0 +1,184 @@
+<div class="layout-container">
+  <app-header></app-header>
+  
+  <div class="content-wrapper">
+    <app-sidebar></app-sidebar>
+    
+    <main class="main-content">
+      <div class="page-header">
+        <button class="btn-back" (click)="goBack()">← Retour</button>
+        <h1>{{ isEditMode ? '✏️ Modifier Établissement' : '➕ Nouvel Établissement' }}</h1>
+      </div>
+
+      <div *ngIf="error" class="alert alert-error">
+        {{ error }}
+      </div>
+
+      <div *ngIf="loading" class="loading">
+        Chargement...
+      </div>
+
+      <form *ngIf="!loading" [formGroup]="form" (ngSubmit)="onSubmit()" class="form-container">
+        <div class="form-section">
+          <h2>Informations Générales</h2>
+          
+          <div class="form-group">
+            <label for="name">Nom de l'établissement *</label>
+            <input
+              type="text"
+              id="name"
+              formControlName="name"
+              placeholder="Ex: Boulangerie Dupont"
+              class="form-control"
+            />
+            <span class="error-message" *ngIf="form.get('name')?.touched && form.get('name')?.invalid">
+              {{ getFieldError('name') }}
+            </span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="type">Type d'établissement *</label>
+              <select id="type" formControlName="type" class="form-control">
+                <option value="">Sélectionner...</option>
+                <option *ngFor="let type of establishmentTypes" [value]="type">
+                  {{ type }}
+                </option>
+              </select>
+              <span class="error-message" *ngIf="form.get('type')?.touched && form.get('type')?.invalid">
+                {{ getFieldError('type') }}
+              </span>
+            </div>
+
+            <div class="form-group">
+              <label for="licenseNumber">Numéro de licence *</label>
+              <input
+                type="text"
+                id="licenseNumber"
+                formControlName="licenseNumber"
+                placeholder="Ex: SIRET..."
+                class="form-control"
+              />
+              <span class="error-message" *ngIf="form.get('licenseNumber')?.touched && form.get('licenseNumber')?.invalid">
+                {{ getFieldError('licenseNumber') }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h2>Adresse</h2>
+          
+          <div class="form-group">
+            <label for="street">Rue *</label>
+            <input
+              type="text"
+              id="street"
+              formControlName="street"
+              placeholder="Ex: 123 Rue de la Paix"
+              class="form-control"
+            />
+            <span class="error-message" *ngIf="form.get('street')?.touched && form.get('street')?.invalid">
+              {{ getFieldError('street') }}
+            </span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="postalCode">Code postal *</label>
+              <input
+                type="text"
+                id="postalCode"
+                formControlName="postalCode"
+                placeholder="Ex: 75001"
+                class="form-control"
+              />
+              <span class="error-message" *ngIf="form.get('postalCode')?.touched && form.get('postalCode')?.invalid">
+                {{ getFieldError('postalCode') }}
+              </span>
+            </div>
+
+            <div class="form-group">
+              <label for="city">Ville *</label>
+              <input
+                type="text"
+                id="city"
+                formControlName="city"
+                placeholder="Ex: Paris"
+                class="form-control"
+              />
+              <span class="error-message" *ngIf="form.get('city')?.touched && form.get('city')?.invalid">
+                {{ getFieldError('city') }}
+              </span>
+            </div>
+
+            <div class="form-group">
+              <label for="country">Pays *</label>
+              <input
+                type="text"
+                id="country"
+                formControlName="country"
+                placeholder="Ex: France"
+                class="form-control"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h2>Contact</h2>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Téléphone *</label>
+              <input
+                type="tel"
+                id="phone"
+                formControlName="phone"
+                placeholder="Ex: +33 1 23 45 67 89"
+                class="form-control"
+              />
+              <span class="error-message" *ngIf="form.get('phone')?.touched && form.get('phone')?.invalid">
+                {{ getFieldError('phone') }}
+              </span>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input
+                type="email"
+                id="email"
+                formControlName="email"
+                placeholder="Ex: contact@etablissement.fr"
+                class="form-control"
+              />
+              <span class="error-message" *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+                {{ getFieldError('email') }}
+              </span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="managerId">Responsable (optionnel)</label>
+            <input
+              type="text"
+              id="managerId"
+              formControlName="managerId"
+              placeholder="ID du responsable"
+              class="form-control"
+            />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" (click)="goBack()">
+            Annuler
+          </button>
+          <button type="submit" class="btn btn-primary" [disabled]="saving || form.invalid">
+            {{ saving ? 'Enregistrement...' : (isEditMode ? 'Mettre à jour' : 'Créer') }}
+          </button>
+        </div>
+      </form>
+    </main>
+  </div>
+</div>

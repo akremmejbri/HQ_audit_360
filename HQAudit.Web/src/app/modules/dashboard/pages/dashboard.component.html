@@ -1,0 +1,90 @@
+<div class="dashboard-layout">
+  <app-header></app-header>
+
+  <div class="dashboard-container">
+    <app-sidebar></app-sidebar>
+
+    <main class="dashboard-content">
+      <div class="dashboard-header">
+        <h1>Bienvenue, {{ currentUser?.firstName }}!</h1>
+        <p class="dashboard-subtitle">Tableau de bord centralisé pour la gestion des audits d'hygiène</p>
+      </div>
+
+      <!-- Stats Cards -->
+      <section class="stats-section">
+        <div class="stat-card">
+          <div class="stat-icon">🏢</div>
+          <div class="stat-content">
+            <h3>Établissements</h3>
+            <p class="stat-value">{{ stats.totalEstablishments }}</p>
+          </div>
+        </div>
+
+        <div class="stat-card success">
+          <div class="stat-icon">✓</div>
+          <div class="stat-content">
+            <h3>Conformes</h3>
+            <p class="stat-value">{{ stats.compliantEstablishments }}</p>
+          </div>
+        </div>
+
+        <div class="stat-card warning">
+          <div class="stat-icon">⚠️</div>
+          <div class="stat-content">
+            <h3>Alertes Actives</h3>
+            <p class="stat-value">{{ stats.pendingAlerts }}</p>
+          </div>
+        </div>
+
+        <div class="stat-card info">
+          <div class="stat-icon">📊</div>
+          <div class="stat-content">
+            <h3>Score Moyen</h3>
+            <p class="stat-value">{{ stats.averageScore }}%</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Diagnostics -->
+      <section class="recent-section">
+        <div class="section-header">
+          <h2>Diagnostics Récents</h2>
+          <a href="/diagnostics" class="view-all">Voir tout →</a>
+        </div>
+
+        <div class="diagnostics-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Établissement</th>
+                <th>Date</th>
+                <th>Score</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let diagnostic of recentDiagnostics">
+                <td class="establishment-name">{{ diagnostic.establishment }}</td>
+                <td>{{ diagnostic.date }}</td>
+                <td>
+                  <div class="score-badge" [style.background]="getScoreColor(diagnostic.score)">
+                    {{ diagnostic.score }}%
+                  </div>
+                </td>
+                <td>
+                  <span class="status-chip" [class]="getStatusClass(diagnostic.status)">
+                    {{ diagnostic.status }}
+                  </span>
+                </td>
+                <td>
+                  <button class="action-btn">👁️ Voir</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>

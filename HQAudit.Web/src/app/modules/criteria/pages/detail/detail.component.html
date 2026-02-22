@@ -1,0 +1,49 @@
+<div class="detail-container">
+  <app-loading-spinner *ngIf="isLoading" [fullScreen]="false"></app-loading-spinner>
+
+  <mat-card *ngIf="!isLoading && criterion">
+    <mat-card-header>
+      <mat-card-title>{{ criterion.name }}</mat-card-title>
+      <button mat-button (click)="back()">
+        <mat-icon>arrow_back</mat-icon>
+        Back
+      </button>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="detail-grid">
+        <div class="detail-item">
+          <span class="label">Code:</span>
+          <span class="value">{{ criterion.code }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Category:</span>
+          <span class="value">{{ criterion.category }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Weight:</span>
+          <span class="value">{{ criterion.weight }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Min Score:</span>
+          <span class="value">{{ criterion.minScore }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Max Score:</span>
+          <span class="value">{{ criterion.maxScore }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Status:</span>
+          <span [ngClass]="{ 'status-active': criterion.isActive, 'status-inactive': !criterion.isActive }">
+            {{ criterion.isActive ? 'Active' : 'Inactive' }}
+          </span>
+        </div>
+      </div>
+
+      <div class="description-section">
+        <h3>Description</h3>
+        <p>{{ criterion.description }}</p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

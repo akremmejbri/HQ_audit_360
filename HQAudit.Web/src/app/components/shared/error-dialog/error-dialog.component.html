@@ -1,0 +1,14 @@
+<h2 mat-dialog-title>
+  <mat-icon class="error-icon">error_outline</mat-icon>
+  {{ data.title }}
+</h2>
+<mat-dialog-content>
+  <p class="error-message">{{ data.message }}</p>
+  <details *ngIf="data.details" class="error-details">
+    <summary>Details</summary>
+    <pre>{{ data.details }}</pre>
+  </details>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-raised-button color="primary" (click)="close()">Close</button>
+</mat-dialog-actions>

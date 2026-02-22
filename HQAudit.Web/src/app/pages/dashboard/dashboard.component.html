@@ -1,0 +1,63 @@
+<div class="dashboard-container">
+  <h1 class="page-title">Welcome, {{ currentUser?.firstName }}!</h1>
+
+  <p class="page-subtitle">HQ Audit Management System</p>
+
+  <app-loading-spinner *ngIf="isLoading" [fullScreen]="false"></app-loading-spinner>
+
+  <div class="dashboard-grid" *ngIf="!isLoading">
+    <!-- Quick Navigation -->
+    <mat-card class="nav-card">
+      <mat-card-header>
+        <mat-card-title>Quick Navigation</mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="nav-buttons">
+        <button mat-raised-button color="primary" (click)="navigateTo('/establishments')">
+          <mat-icon>domain</mat-icon>
+          <span>Establishments</span>
+        </button>
+        <button mat-raised-button color="primary" (click)="navigateTo('/diagnostics')">
+          <mat-icon>assignment</mat-icon>
+          <span>Diagnostics</span>
+        </button>
+        <button mat-raised-button color="primary" (click)="navigateTo('/criteria')">
+          <mat-icon>rule</mat-icon>
+          <span>Criteria</span>
+        </button>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Alert Statistics -->
+    <mat-card class="stats-card" *ngIf="alertStats">
+      <mat-card-header>
+        <mat-card-title>Alert Summary</mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-label">Total Alerts</div>
+          <div class="stat-value">{{ alertStats.total }}</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label critical">Critical</div>
+          <div class="stat-value critical">{{ alertStats.critical }}</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label high">High</div>
+          <div class="stat-value high">{{ alertStats.high }}</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label medium">Medium</div>
+          <div class="stat-value medium">{{ alertStats.medium }}</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label low">Low</div>
+          <div class="stat-value low">{{ alertStats.low }}</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Resolved</div>
+          <div class="stat-value">{{ alertStats.resolved }}</div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

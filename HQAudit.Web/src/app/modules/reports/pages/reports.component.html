@@ -1,0 +1,20 @@
+<div class="reports-layout">
+  <app-header></app-header>
+  <div class="reports-container">
+    <app-sidebar></app-sidebar>
+    <main class="reports-content">
+      <div class="page-header">
+        <h1>Rapports & Analyses</h1>
+        <p>Statistiques et analyses de conformité</p>
+      </div>
+      <div class="reports-grid">
+        <div *ngFor="let report of reports" class="report-card">
+          <h3>{{ report.title }}</h3>
+          <p class="report-type">{{ report.type }}</p>
+          <p class="report-meta">{{ report.establishments }} établissements • {{ report.date }}</p>
+          <button class="btn-download">📥 Télécharger PDF</button>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>

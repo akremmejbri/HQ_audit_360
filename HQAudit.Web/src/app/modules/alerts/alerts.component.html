@@ -1,0 +1,31 @@
+<div class="alerts-layout">
+  <app-header></app-header>
+
+  <div class="alerts-container">
+    <app-sidebar></app-sidebar>
+
+    <main class="alerts-content">
+      <div class="page-header">
+        <h1>Système d'Alertes</h1>
+        <p>Gestion centralisée des alertes de conformité</p>
+      </div>
+
+      <div class="alerts-grid">
+        <div *ngFor="let alert of alerts" class="alert-card" [class]="getSeverityClass(alert.severity)">
+          <div class="alert-header">
+            <span class="alert-badge" [class]="getSeverityClass(alert.severity)">
+              {{ getSeverityClass(alert.severity).toUpperCase() }}
+            </span>
+            <span class="alert-date">{{ alert.date }}</span>
+          </div>
+          <h3 class="alert-title">{{ alert.title }}</h3>
+          <p class="alert-establishment">{{ alert.establishment }}</p>
+          <div class="alert-actions">
+            <button class="btn btn-primary">Voir Détails</button>
+            <button class="btn btn-secondary">Marquer comme Résolu</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>

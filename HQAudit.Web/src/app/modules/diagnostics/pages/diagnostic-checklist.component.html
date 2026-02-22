@@ -1,0 +1,115 @@
+<div class="layout-container">
+  <app-header></app-header>
+  
+  <div class="content-wrapper">
+    <app-sidebar></app-sidebar>
+    
+    <main class="main-content">
+      <div class="page-header">
+        <button class="btn-back" (click)="goBack()">← Retour</button>
+        <h1>📋 Checklist d'Audit Hygiénique</h1>
+      </div>
+
+      <div *ngIf="establishment" class="establishment-info">
+        <div class="info-card">
+          <h3>{{ establishment.name }}</h3>
+          <p>📍 {{ establishment.address?.city }} | 📞 {{ establishment.phone }}</p>
+        </div>
+      </div>
+
+      <div *ngIf="error" class="alert alert-error">
+        {{ error }}
+      </div>
+
+      <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()" class="form-container">
+        <!-- Score Summary -->
+        <div class="score-summary" [style.borderColor]="getScoreColor()">
+          <div class="score-display">
+            <div class="score-circle" [style.borderColor]="getScoreColor()">
+              <div class="score-value">{{ scorePercentage }}%</div>
+              <div class="score-label">Score</div>
+            </div>
+            <div class="score-details">
+              <div class="score-status" [style.color]="getScoreColor()">
+                {{ getScoreStatus() }}
+              </div>
+              <div class="score-ratio">
+                {{ currentScore }} / {{ maxScore }} critères conformes
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Criteria by Category -->
+        <div *ngFor="let category of categories" class="category-section">
+          <h2 class="category-title">{{ category }}</h2>
+          
+          <div formArrayName="criteria" class="criteria-list">
+            <ng-container *ngFor="let criterion of getCriteriaByCategory(category); let i = index">
+              <div
+                [formGroupName]="getCriteriaIndex(criterion.id)"
+                class="criteria-item"
+                [class.compliant]="criterion.compliant"
+              >
+                <div class="criteria-checkbox">
+                  <input
+                    type="checkbox"
+                    [id]="'criteria-' + criterion.id"
+                    formControlName="compliant"
+                    (change)="toggleCriteria(criterion.id)"
+                    class="checkbox"
+                  />
+                  <label [for]="'criteria-' + criterion.id" class="checkbox-label">
+                    {{ criterion.title }}
+                  </label>
+                </div>
+                
+                <div class="criteria-status">
+                  <span *ngIf="criterion.compliant" class="badge badge-success">✓ Conforme</span>
+                  <span *ngIf="!criterion.compliant" class="badge badge-pending">⚠ Non conforme</span>
+                </div>
+
+                <div class="criteria-observations">
+                  <textarea
+                    [formControlName]="'observations'"
+                    placeholder="Observations (optionnel)"
+                    class="observations-input"
+                  ></textarea>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+
+        <!-- General Notes -->
+        <div class="notes-section">
+          <h2>Notes Générales</h2>
+          <textarea
+            formControlName="notes"
+            placeholder="Ajoutez des notes supplémentaires..."
+            class="notes-input"
+          ></textarea>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" (click)="goBack()">
+            Annuler
+          </button>
+          <button type="submit" class="btn btn-primary" [disabled]="saving">
+            {{ saving ? 'Enregistrement...' : 'Enregistrer le Diagnostic' }}
+          </button>
+          <button
+            *ngIf="isEditMode && diagnosticId"
+            type="button"
+            class="btn btn-success"
+            (click)="submitDiagnostic()"
+            [disabled]="saving"
+          >
+            {{ saving ? 'Soumission...' : '📤 Soumettre le Diagnostic' }}
+          </button>
+        </div>
+      </form>
+    </main>
+  </div>
+</div>

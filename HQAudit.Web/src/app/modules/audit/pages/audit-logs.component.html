@@ -1,0 +1,32 @@
+<div class="audit-layout">
+  <app-header></app-header>
+  <div class="audit-container">
+    <app-sidebar></app-sidebar>
+    <main class="audit-content">
+      <div class="page-header">
+        <h1>Journal d'Audit</h1>
+        <p>Traçabilité complète de toutes les actions</p>
+      </div>
+      <div class="logs-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Utilisateur</th>
+              <th>Action</th>
+              <th>Cible</th>
+              <th>Date & Heure</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let log of logs">
+              <td>{{ log.user }}</td>
+              <td><span class="action-badge">{{ log.action }}</span></td>
+              <td>{{ log.target }}</td>
+              <td>{{ log.date }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</div>

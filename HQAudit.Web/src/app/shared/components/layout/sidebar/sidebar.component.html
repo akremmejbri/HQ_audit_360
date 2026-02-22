@@ -1,0 +1,21 @@
+<aside class="sidebar" [class.closed]="!isOpen">
+  <button class="toggle-btn" (click)="toggleSidebar()">
+    <span>{{ isOpen ? '◀' : '▶' }}</span>
+  </button>
+
+  <nav class="sidebar-nav">
+    <ul class="nav-list">
+      <li *ngFor="let item of visibleMenuItems" class="nav-item">
+        <a
+          [routerLink]="item.route"
+          [class.active]="isActive(item.route)"
+          class="nav-link"
+          [title]="item.label"
+        >
+          <span class="nav-icon">{{ item.icon }}</span>
+          <span class="nav-label" *ngIf="isOpen">{{ item.label }}</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</aside>

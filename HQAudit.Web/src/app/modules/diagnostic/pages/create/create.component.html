@@ -1,0 +1,49 @@
+<div class="create-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Create New Diagnostic</mat-card-title>
+    </mat-card-header>
+
+    <app-loading-spinner *ngIf="isLoading" [fullScreen]="true"></app-loading-spinner>
+
+    <mat-card-content *ngIf="!isLoading">
+      <div class="error-message" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Establishment</mat-label>
+          <mat-select formControlName="establishmentId" required>
+            <mat-option *ngFor="let est of establishments" [value]="est.id">
+              {{ est.name }}
+            </mat-option>
+          </mat-select>
+          <mat-error>Establishment is required</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Inspection Date</mat-label>
+          <input matInput [matDatepicker]="picker" formControlName="inspectionDate" required>
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+          <mat-error>Inspection Date is required</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Notes</mat-label>
+          <textarea matInput formControlName="notes" rows="4"></textarea>
+        </mat-form-field>
+
+        <div class="form-actions">
+          <button type="submit" mat-raised-button color="primary" [disabled]="form.invalid">
+            <mat-icon>save</mat-icon>
+            Create
+          </button>
+          <button type="button" mat-button (click)="cancel()">
+            <mat-icon>cancel</mat-icon>
+            Cancel
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

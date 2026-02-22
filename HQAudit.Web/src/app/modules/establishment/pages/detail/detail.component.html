@@ -1,0 +1,66 @@
+<div class="detail-container">
+  <app-loading-spinner *ngIf="isLoading" [fullScreen]="false"></app-loading-spinner>
+
+  <mat-card *ngIf="!isLoading && establishment">
+    <mat-card-header>
+      <mat-card-title>{{ establishment.name }}</mat-card-title>
+      <div class="header-actions">
+        <button mat-raised-button color="accent" (click)="edit()">
+          <mat-icon>edit</mat-icon>
+          Edit
+        </button>
+        <button mat-button (click)="back()">
+          <mat-icon>arrow_back</mat-icon>
+          Back
+        </button>
+      </div>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="detail-grid">
+        <div class="detail-item">
+          <span class="label">Type:</span>
+          <span class="value">{{ establishment.type }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Email:</span>
+          <span class="value">{{ establishment.email }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Phone:</span>
+          <span class="value">{{ establishment.phone }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Address:</span>
+          <span class="value">{{ establishment.address }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">City:</span>
+          <span class="value">{{ establishment.city }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">County:</span>
+          <span class="value">{{ establishment.county }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Postal Code:</span>
+          <span class="value">{{ establishment.postalCode }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">License Number:</span>
+          <span class="value">{{ establishment.licenseNumber }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">License Expiry Date:</span>
+          <span class="value">{{ establishment.licenseExpiryDate | date }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Status:</span>
+          <span [ngClass]="{ 'status-active': establishment.isActive, 'status-inactive': !establishment.isActive }">
+            {{ establishment.isActive ? 'Active' : 'Inactive' }}
+          </span>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

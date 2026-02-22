@@ -1,0 +1,35 @@
+<header class="app-header">
+  <div class="header-container">
+    <div class="logo-section">
+      <h1 class="app-title">HQ Audit</h1>
+      <p class="app-subtitle">Food Safety Management</p>
+    </div>
+
+    <div class="header-actions">
+      <div class="notifications">
+        <button class="notification-btn">
+          <span class="icon">🔔</span>
+          <span class="badge">3</span>
+        </button>
+      </div>
+
+      <div class="user-menu-container">
+        <button class="user-btn" (click)="toggleUserMenu()">
+          <span class="user-avatar">{{ currentUser?.firstName?.charAt(0) || 'U' }}</span>
+          <span class="user-info">
+            <span class="user-name">{{ currentUser?.firstName }} {{ currentUser?.lastName }}</span>
+            <span class="user-role">{{ getRoleLabel() }}</span>
+          </span>
+          <span class="dropdown-icon">▼</span>
+        </button>
+
+        <div class="user-menu" *ngIf="showUserMenu">
+          <a href="#" class="menu-item">👤 Mon Profil</a>
+          <a href="#" class="menu-item">⚙️ Paramètres</a>
+          <hr class="menu-divider">
+          <button (click)="logout()" class="menu-item logout-btn">🚪 Déconnexion</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
